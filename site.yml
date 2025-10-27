@@ -1,0 +1,20 @@
+---
+- name: Install and start Apache web server
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: Install Apache
+      ansible.builtin.yum:
+        name: httpd
+        state: present
+
+    - name: Enable Apache service
+      ansible.builtin.systemd:
+        name: httpd
+        enabled: yes
+
+    - name: Start Apache service
+      ansible.builtin.systemd:
+        name: httpd
+        state: started
